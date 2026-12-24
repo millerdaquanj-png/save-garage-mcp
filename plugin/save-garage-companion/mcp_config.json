@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "save-garage-companion": {
+      "command": "npx",
+      "args": ["-y", "save-garage-mcp"]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "save-garage-mcp",
+  "version": "0.1.0",
+  "description": "MCP server and Antigravity plugin for GTA VI Story Mode Save Garage workflows: PS5 Data Transfer diagnostics, verified local save backups, wardrobe/outfit preset management, and share-code validation.",
+  "type": "module",
+  "main": "dist/index.js",
+  "bin": {
+    "save-garage-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "plugin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "start": "node dist/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "antigravity",
+    "save-garage",
+    "gta-vi",
+    "gta6",
+    "ps5",
+    "save-editor",
+    "story-mode"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}

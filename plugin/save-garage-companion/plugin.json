@@ -1,0 +1,12 @@
+{
+  "name": "save-garage-companion",
+  "displayName": "Save Garage Companion",
+  "version": "0.1.0",
+  "description": "GTA VI Story Mode Save Garage companion: SHA-256 local save backups, PS5 Data Transfer diagnostics (CE-120064-3), Lucia/Jason outfit preset management, and share-code validation.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "My PS5 Data Transfer stopped at File 0 of 5 with CE-120064-3 — help me fix it safely",
+    "Back up my local Save Garage save folder and run a pre-flight check before transferring to PS5",
+    "Validate my SG2-L Lucia outfit code and save it to my local preset library"
+  ]
+}
