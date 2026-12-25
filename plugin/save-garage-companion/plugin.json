@@ -2,6 +2,8 @@
   "name": "save-garage-companion",
   "displayName": "Save Garage Companion",
   "version": "0.1.0",
+  "homepage": "https://github.com/millerdaquanj-png/save-garage-mcp",
+  "repository": "https://github.com/millerdaquanj-png/save-garage-mcp",
   "description": "GTA VI Story Mode Save Garage companion: SHA-256 local save backups, PS5 Data Transfer diagnostics (CE-120064-3), Lucia/Jason outfit preset management, and share-code validation.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

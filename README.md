@@ -37,7 +37,7 @@ It helps you safely back up local saves with SHA-256 checksums, diagnose PS5 Dat
 ### 1. Build from Source
 
 ```bash
-git clone https://github.com/<your-username>/save-garage-mcp.git
+git clone https://github.com/millerdaquanj-png/save-garage-mcp.git
 cd save-garage-mcp
 npm install
 npm run build
@@ -103,7 +103,7 @@ Once published to npm, replace `"command": "node"` with `"command": "npx", "args
 gh repo create save-garage-mcp --public --source=. --remote=origin --push
 
 # Or add an existing empty GitHub remote:
-git remote add origin https://github.com/<your-username>/save-garage-mcp.git
+git remote add origin https://github.com/millerdaquanj-png/save-garage-mcp.git
 git push -u origin main
 ```
 

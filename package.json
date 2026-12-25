@@ -31,6 +31,11 @@
     "story-mode"
   ],
   "license": "MIT",
+  "homepage": "https://github.com/millerdaquanj-png/save-garage-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/millerdaquanj-png/save-garage-mcp.git"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
