@@ -69,11 +69,19 @@ function getCandidateSaveGarageDirs(): Array<{
   if (platform === "darwin") {
     candidates.push(
       {
+        dir: path.join(home, "Library", "Application Support", "SaveGarage"),
+        source: "default-candidate",
+      },
+      {
         dir: path.join(home, "Library", "Application Support", "Save Garage"),
         source: "default-candidate",
       },
       {
         dir: path.join(home, "Library", "Application Support", "save-garage"),
+        source: "default-candidate",
+      },
+      {
+        dir: path.join(home, "Documents", "SaveGarage"),
         source: "default-candidate",
       },
       {
@@ -90,14 +98,20 @@ function getCandidateSaveGarageDirs(): Array<{
     const localAppData =
       process.env.LOCALAPPDATA || path.join(home, "AppData", "Local");
     candidates.push(
+      { dir: path.join(appData, "SaveGarage"), source: "default-candidate" },
+      { dir: path.join(localAppData, "SaveGarage"), source: "default-candidate" },
       { dir: path.join(appData, "Save Garage"), source: "default-candidate" },
       { dir: path.join(localAppData, "Save Garage"), source: "default-candidate" },
+      { dir: path.join(home, "Documents", "SaveGarage"), source: "default-candidate" },
       { dir: path.join(home, "Documents", "Save Garage"), source: "default-candidate" }
     );
   } else {
     candidates.push(
+      { dir: path.join(home, ".config", "SaveGarage"), source: "default-candidate" },
       { dir: path.join(home, ".config", "save-garage"), source: "default-candidate" },
+      { dir: path.join(home, ".local", "share", "SaveGarage"), source: "default-candidate" },
       { dir: path.join(home, ".local", "share", "save-garage"), source: "default-candidate" },
+      { dir: path.join(home, "SaveGarage"), source: "default-candidate" },
       { dir: path.join(home, "Save Garage"), source: "default-candidate" }
     );
   }
