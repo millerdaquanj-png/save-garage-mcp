@@ -13,9 +13,10 @@ It helps you safely back up local saves with SHA-256 checksums, diagnose PS5 Dat
 
 ## Features
 
-### 9 MCP Tools
+### 10 MCP Tools
 | Tool | Purpose |
 | :--- | :--- |
+| `build_body_code` | Generates, customizes, or decodes verified `SGBODY1-` body slider codes for Jason & Lucia using Save Garage's `bodysliders.json` spec (8 built-in physiques + custom slider overrides). |
 | `diagnose_ps5_error` | Diagnoses `CE-120064-3`, `CE-107174-0`, `NW-*` LAN discovery errors, `File 0 of N` stalls, and load failures with exact PS5 menu paths. |
 | `preflight_transfer_check` | Inspects active IPv4 LAN & VPN interfaces, verifies managed backup presence, and checks PS5 readiness before clicking **Send save to PS5**. |
 | `discover_save_directories` | Scans default macOS/Windows/Linux Save Garage paths (plus `SAVE_GARAGE_DIR` or a custom path) for saves and `.sgvehicle.json` files. |

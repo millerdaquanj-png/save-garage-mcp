@@ -10,6 +10,10 @@ import {
   restoreSaveBackup,
   verifyBackupIntegrity,
 } from "../core/backups.js";
+import {
+  buildBodyCode,
+  decodeBodyCode,
+} from "../core/body.js";
 import { diagnosePs5Error } from "../core/errors.js";
 import {
   MAX_VEHICLE_SHARE_BYTES,
@@ -232,5 +236,18 @@ describe("presets and wardrobe recipes", () => {
     assert.ok(
       report.checks.some((c) => c.id === "console-save-deleted" && c.status === "fail")
     );
+  });
+
+  it("builds and decodes verified SGBODY1- body codes", () => {
+    const built = buildBodyCode({
+      preset: "jason_shredded",
+      sliders: { "Weight: chest": 0.7 },
+    });
+    assert.ok(built.code.startsWith("SGBODY1-"));
+    assert.ok(built.sliderCount >= 20);
+    const decoded = decodeBodyCode(built.code);
+    assert.equal(decoded.valid, true);
+    const chestWeight = decoded.sliders.find((s) => s.name === "Weight: chest");
+    assert.equal(chestWeight?.amount, 0.7);
   });
 });

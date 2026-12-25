@@ -28,6 +28,7 @@ describe("Save Garage MCP Server end-to-end protocol", () => {
       const { tools } = await client.listTools();
       const toolNames = tools.map((t) => t.name).sort();
       assert.deepEqual(toolNames, [
+        "build_body_code",
         "create_save_backup",
         "diagnose_ps5_error",
         "discover_save_directories",
@@ -81,6 +82,17 @@ describe("Save Garage MCP Server end-to-end protocol", () => {
         (savePresetRes.content as Array<{ type: string; text: string }>)[0].text
       );
       assert.equal(savedJson.saved, true);
+
+      // 4b. Call build_body_code
+      const bodyRes = await client.callTool({
+        name: "build_body_code",
+        arguments: { action: "build", preset: "jason_shredded" },
+      });
+      const bodyJson = JSON.parse(
+        (bodyRes.content as Array<{ type: string; text: string }>)[0].text
+      );
+      assert.equal(bodyJson.built, true);
+      assert.ok(bodyJson.code.startsWith("SGBODY1-"));
 
       // 5. Read all 3 MCP resources
       const { resources } = await client.listResources();

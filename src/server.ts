@@ -7,6 +7,12 @@ import {
   restoreSaveBackup,
   verifyBackupIntegrity,
 } from "./core/backups.js";
+import {
+  BODY_PRESETS,
+  BODY_SLIDERS,
+  buildBodyCode,
+  decodeBodyCode,
+} from "./core/body.js";
 import { ERROR_CATALOG, diagnosePs5Error } from "./core/errors.js";
 import {
   FORMAT_SPEC,
@@ -457,6 +463,68 @@ export function createSaveGarageMcpServer(): McpServer {
         storyModeOnly: true,
         recipes,
       });
+    }
+  );
+
+  // ---------------------------------------------------------------------------
+  // Tool 10: build_body_code
+  // ---------------------------------------------------------------------------
+  server.tool(
+    "build_body_code",
+    "Generate, customize, or decode verified Save Garage SGBODY1- body slider codes for Jason and Lucia using Save Garage's bodysliders.json table (supports built-in presets like jason_shredded/jason_massive/lucia_athletic plus custom slider overrides).",
+    {
+      action: z
+        .enum(["build", "decode", "list_presets", "list_sliders"])
+        .default("build")
+        .describe("Operation: 'build' generates an SGBODY1- code, 'decode' inspects an existing SGBODY1- code, 'list_presets' lists built-in physiques, 'list_sliders' lists all valid slider names and ranges."),
+      preset: z
+        .string()
+        .optional()
+        .describe("Optional starting preset key (e.g. 'jason_shredded', 'jason_massive', 'jason_lean', 'lucia_athletic', 'lucia_fighter', 'lucia_curvy')."),
+      sliders: z
+        .record(z.number())
+        .optional()
+        .describe("Optional map of slider names to amounts (e.g. {'Muscle: chest': 1.0, 'Weight: belly': -0.3}). Snaps automatically to nearest valid Save Garage step."),
+      code: z
+        .string()
+        .optional()
+        .describe("Existing SGBODY1-... code to decode when action is 'decode'."),
+    },
+    async ({ action, preset, sliders, code }) => {
+      try {
+        if (action === "list_presets") {
+          const items = Object.entries(BODY_PRESETS).map(([key, p]) => ({
+            key,
+            character: p.character,
+            label: p.label,
+            description: p.description,
+            code: buildBodyCode({ preset: key }).code,
+          }));
+          return jsonResult({ count: items.length, presets: items });
+        }
+        if (action === "list_sliders") {
+          return jsonResult({
+            count: BODY_SLIDERS.length,
+            sliders: BODY_SLIDERS.map((s) => ({
+              id: s.id,
+              name: s.name,
+              min: s.opts[0]?.[0],
+              max: s.opts[s.opts.length - 1]?.[0],
+              steps: s.opts.length,
+            })),
+          });
+        }
+        if (action === "decode") {
+          if (!code) return errorResult("Action 'decode' requires 'code'.");
+          return jsonResult(decodeBodyCode(code));
+        }
+        const built = buildBodyCode({ preset, sliders });
+        return jsonResult({ built: true, ...built });
+      } catch (err) {
+        return errorResult(
+          `Body code operation failed: ${err instanceof Error ? err.message : String(err)}`
+        );
+      }
     }
   );
 
